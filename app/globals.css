@@ -4,14 +4,17 @@
   --color-navy-deep: #0A1B2E;
   --color-navy: #102A42;
   --color-blue-deep: #06121F;
-  --color-blue-light: #5CC0F2;
-  --color-steel: #9AD597;
+  --color-blue-light: #5CC0F2;   /* Roof Academy brand blue — accent only */
+  --color-accent: #50B94E;        /* Roof Academy brand green — accent only */
+  --color-steel: #93A7B8;         /* muted cool-grey — secondary / supporting text */
+  --color-ink: #E6EDF3;           /* soft off-white — primary body text */
   --color-off-white: #ffffff;
   --color-rain: #EAF4FC;
-  --color-accent: #50B94E;
 
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-eyebrow: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  /* Fraunces serif for headings, Inter for body, JetBrains Mono for eyebrows */
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-eyebrow: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
 
   --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -21,18 +24,31 @@
   --hairline: rgba(92, 192, 242, 0.42);
   --hairline-strong: rgba(92, 192, 242, 0.62);
   --glass: rgba(92, 192, 242, 0.07);
+
+  /* Depth — soft elevation shadows for a premium, layered feel */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-elev: 0 18px 48px -18px rgba(0, 0, 0, 0.55);
+  --shadow-lift: 0 28px 64px -22px rgba(0, 0, 0, 0.62);
+  --ring-accent: 0 0 0 1px rgba(80, 185, 78, 0.32), 0 0 40px -6px rgba(80, 185, 78, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
 body {
   background:
-    radial-gradient(1100px 720px at 50% -8%, rgba(92, 192, 242, 0.30), transparent 62%),
-    radial-gradient(900px 620px at 88% 12%, rgba(92, 192, 242, 0.16), transparent 55%),
+    radial-gradient(1100px 720px at 50% -8%, rgba(92, 192, 242, 0.26), transparent 62%),
+    radial-gradient(900px 620px at 88% 12%, rgba(92, 192, 242, 0.14), transparent 55%),
     radial-gradient(820px 620px at 8% 78%, rgba(80, 185, 78, 0.10), transparent 58%),
     var(--color-navy-deep);
   background-attachment: fixed;
-  color: #50B94E;
-  font-family: var(--font-display);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -47,9 +63,9 @@ body {
 @layer utilities {
   .eyebrow {
     font-family: var(--font-eyebrow);
-    font-weight: 600;
-    font-size: 0.78rem;
-    letter-spacing: 0.32em;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--color-accent);
   }
@@ -64,11 +80,42 @@ body {
     backdrop-filter: blur(8px);
   }
 
+  /* Editorial serif headings — high contrast, confident, never cramped */
   .display {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-optical-sizing: auto;
+    letter-spacing: -0.018em;
     line-height: 1.04;
+  }
+
+  /* Depth helpers */
+  .shadow-elev {
+    box-shadow: var(--shadow-elev);
+  }
+  .shadow-lift {
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Tactile card surface — soft gradient + hairline + elevation */
+  .card-premium {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    border: 1px solid rgba(92, 192, 242, 0.14);
+    box-shadow: var(--shadow-elev);
+    transition:
+      transform 0.5s var(--ease-cinematic),
+      box-shadow 0.5s var(--ease-cinematic),
+      border-color 0.5s var(--ease-cinematic);
+  }
+  .card-premium:hover {
+    transform: translateY(-6px);
+    border-color: rgba(92, 192, 242, 0.30);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Soft brand glow ring for primary CTAs */
+  .cta-glow {
+    box-shadow: var(--ring-accent);
   }
 
   .grid-bg {

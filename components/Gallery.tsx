@@ -45,21 +45,22 @@ export function Gallery() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, ease: cinematicEase, delay: i * 0.05 }}
               onClick={() => setOpenAlbum(album)}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-blue-light/[0.14] bg-white/[0.03] text-left"
+              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-blue-light/[0.14] bg-white/[0.03] text-left shadow-elev transition-[box-shadow,border-color] duration-500 hover:border-blue-light/[0.30] hover:shadow-lift"
             >
               <img
                 src={album.photos[0]}
                 alt={albumLabel(album)}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="text-lg font-semibold text-accent leading-tight">{album.title}</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-500 group-hover:from-black/90" />
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <p className="display text-xl leading-tight text-ink md:text-2xl">{album.title}</p>
                 {album.location && (
-                  <p className="mt-0.5 text-[13px] text-accent/80">{album.location}</p>
+                  <p className="mt-1 text-[13px] text-steel">{album.location}</p>
                 )}
-                <p className="mt-1 text-[12px] uppercase tracking-widest text-accent/60">
+                <p className="mt-2 flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-accent/80">
+                  <span className="h-px w-6 bg-accent/50 transition-all duration-500 group-hover:w-9" />
                   {album.photos.length} photo{album.photos.length === 1 ? "" : "s"}
                 </p>
               </div>

@@ -38,22 +38,47 @@ function Counter({
   );
 }
 
+const ic = "#5CC0F2";
+
 const stats = [
   {
     value: <Counter to={30} suffix="+" />,
     label: "Years experience",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M12 2l7 3v6c0 4.4-3 8.2-7 9-4-0.8-7-4.6-7-9V5l7-3z" stroke={ic} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M9 12l2 2 4-4" stroke={ic} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     value: <Counter to={5} suffix="★" />,
     label: "Star rating — 25 reviews",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9L12 3.5z" stroke={ic} strokeWidth="1.5" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     value: <Counter to={100} suffix="%" />,
     label: "Free, no-obligation quotes",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <circle cx="12" cy="12" r="9" stroke={ic} strokeWidth="1.5" />
+        <path d="M8 12.5l2.5 2.5L16 9.5" stroke={ic} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     value: "B'ham",
     label: "Based in Birmingham",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z" stroke={ic} strokeWidth="1.5" strokeLinejoin="round" />
+        <circle cx="12" cy="10" r="2.5" stroke={ic} strokeWidth="1.5" />
+      </svg>
+    ),
   },
 ];
 
@@ -117,12 +142,15 @@ export function Stats() {
             <motion.div
               key={i}
               variants={fadeUp}
-              className="bg-navy-deep p-8 md:p-10"
+              className="group bg-navy-deep p-8 transition-colors duration-500 hover:bg-white/[0.02] md:p-10"
             >
-              <div className="display text-5xl text-accent md:text-6xl">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-light/[0.08] ring-1 ring-blue-light/[0.16] transition-all duration-500 group-hover:ring-blue-light/[0.30]">
+                {s.icon}
+              </div>
+              <div className="display mt-6 text-5xl text-accent md:text-6xl">
                 {s.value}
               </div>
-              <div className="mt-3 text-xs uppercase tracking-[0.2em] text-steel">
+              <div className="mt-3 text-[11px] uppercase tracking-[0.22em] text-steel">
                 {s.label}
               </div>
             </motion.div>

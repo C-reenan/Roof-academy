@@ -88,7 +88,7 @@ export function CTA() {
         >
           <a
             href="#quote"
-            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-8 py-4 text-[15px] font-semibold text-navy-deep transition-transform hover:scale-[1.02]"
+            className="cta-glow group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-8 py-4 text-[15px] font-semibold text-navy-deep transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02]"
           >
             <span className="relative z-10">Request a free quote</span>
             <svg
