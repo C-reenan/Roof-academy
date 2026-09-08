@@ -29,7 +29,7 @@ export function CTA() {
           className="h-full w-full"
           style={{
             background:
-              "radial-gradient(ellipse, rgba(177,192,218,0.45) 0%, transparent 65%)",
+              "radial-gradient(ellipse, rgba(92,192,242,0.45) 0%, transparent 65%)",
           }}
         />
       </motion.div>
@@ -45,7 +45,7 @@ export function CTA() {
       >
         <motion.path
           d="M 80 220 L 700 30 L 1320 220"
-          stroke="#B1C0DA"
+          stroke="#5CC0F2"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -114,7 +114,7 @@ export function CTA() {
           </a>
           <a
             href="tel:+447368460568"
-            className="inline-flex items-center gap-2 rounded-full border border-blue-light/30 bg-white/[0.04] px-8 py-4 text-[15px] font-medium text-white transition-colors hover:border-blue-light/60 hover:bg-white/[0.08]"
+            className="inline-flex items-center gap-2 rounded-full border border-blue-light/30 bg-white/[0.04] px-8 py-4 text-[15px] font-medium text-accent transition-colors hover:border-blue-light/60 hover:bg-white/[0.08]"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path
@@ -142,7 +142,7 @@ export function CTA() {
               <div className="text-[11px] font-semibold uppercase tracking-[0.32em] text-steel">
                 {c.label}
               </div>
-              <div className="display mt-3 text-base text-white md:text-lg">
+              <div className="display mt-3 text-base text-accent md:text-lg">
                 {c.value}
               </div>
             </div>

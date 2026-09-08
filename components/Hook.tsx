@@ -28,7 +28,7 @@ export function Hook() {
           className="h-full w-full"
           style={{
             background:
-              "radial-gradient(ellipse, rgba(177,192,218,0.18) 0%, transparent 60%)",
+              "radial-gradient(ellipse, rgba(92,192,242,0.18) 0%, transparent 60%)",
           }}
         />
       </motion.div>
@@ -83,7 +83,7 @@ export function Hook() {
               }}
               className="bg-navy-deep p-8 text-left"
             >
-              <div className="display text-3xl text-blue-light md:text-4xl">
+              <div className="display text-3xl text-accent md:text-4xl">
                 {item.stat}
               </div>
               <div className="mt-2 text-sm text-steel">{item.label}</div>

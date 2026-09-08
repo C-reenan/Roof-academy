@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { cinematicEase, fadeUp, inView, stagger } from "@/lib/motion";
 
-const stroke = "#B1C0DA";
+const stroke = "#5CC0F2";
 const fireStroke = "#d97706";
 
 const services = [
@@ -204,7 +204,7 @@ function SinglePlyCard({ s }: { s: (typeof services)[0] }) {
       </div>
       <h3 className="display relative mt-7 text-2xl">{s.title}</h3>
       <p className="relative mt-3 text-[15px] leading-relaxed text-steel">{s.blurb}</p>
-      <div className="relative mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-blue-light/70">
+      <div className="relative mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-accent/70">
         <span>Specification</span>
         <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="transition-transform duration-500 group-hover:translate-x-1" aria-hidden>
           <path d="M2 6h8m0 0L7 3m3 3L7 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -243,7 +243,7 @@ function RepairCard({ s }: { s: (typeof services)[0] }) {
         <path
           className="repair-crack"
           d="M 20 40 L 60 70 L 90 60 L 140 110 L 180 100 L 230 150 L 280 140"
-          stroke="rgba(177,192,218,0.45)"
+          stroke="rgba(92,192,242,0.45)"
           strokeWidth="1"
           fill="none"
           strokeLinecap="round"
@@ -254,7 +254,7 @@ function RepairCard({ s }: { s: (typeof services)[0] }) {
         <path
           className="repair-crack"
           d="M 240 30 L 210 60 L 230 90 L 200 130 L 220 170"
-          stroke="rgba(177,192,218,0.35)"
+          stroke="rgba(92,192,242,0.35)"
           strokeWidth="1"
           fill="none"
           strokeLinecap="round"
@@ -276,9 +276,9 @@ function RepairCard({ s }: { s: (typeof services)[0] }) {
               width: t.w,
               height: t.h,
               background: "linear-gradient(135deg, rgba(95,110,135,0.65) 0%, rgba(70,85,108,0.7) 50%, rgba(55,68,88,0.75) 100%)",
-              border: "1px solid rgba(177,192,218,0.25)",
+              border: "1px solid rgba(92,192,242,0.25)",
               borderRadius: "2px",
-              boxShadow: "0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)",
+              boxShadow: "0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(92,192,242,0.06)",
               transform: "translateY(140%) rotate(0deg)",
               opacity: 0,
               transition: `transform ${t.dur} cubic-bezier(0.22, 1, 0.36, 1) ${t.delay}, opacity ${t.dur} ease ${t.delay}`,
@@ -296,7 +296,7 @@ function RepairCard({ s }: { s: (typeof services)[0] }) {
       </div>
       <h3 className="display relative mt-7 text-2xl">{s.title}</h3>
       <p className="relative mt-3 text-[15px] leading-relaxed text-steel">{s.blurb}</p>
-      <div className="relative mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-blue-light/70">
+      <div className="relative mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-accent/70">
         <span>Specification</span>
         <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="transition-transform duration-500 group-hover:translate-x-1" aria-hidden>
           <path d="M2 6h8m0 0L7 3m3 3L7 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -324,41 +324,41 @@ function FlatRoofCard({ s }: { s: (typeof services)[0] }) {
         preserveAspectRatio="xMidYMid slice"
       >
         {/* outer perimeter */}
-        <rect x="20" y="20" width="360" height="280" stroke="#B1C0DA" strokeWidth="2.5" rx="3" />
+        <rect x="20" y="20" width="360" height="280" stroke="#5CC0F2" strokeWidth="2.5" rx="3" />
         {/* parapet inner edge */}
-        <rect x="40" y="40" width="320" height="240" stroke="#B1C0DA" strokeWidth="1.2" rx="2" strokeDasharray="0" />
+        <rect x="40" y="40" width="320" height="240" stroke="#5CC0F2" strokeWidth="1.2" rx="2" strokeDasharray="0" />
         {/* parapet fill bars */}
-        <rect x="20" y="20" width="360" height="22" fill="#B1C0DA" fillOpacity="0.15" />
-        <rect x="20" y="278" width="360" height="22" fill="#B1C0DA" fillOpacity="0.15" />
-        <rect x="20" y="20" width="22" height="280" fill="#B1C0DA" fillOpacity="0.15" />
-        <rect x="358" y="20" width="22" height="280" fill="#B1C0DA" fillOpacity="0.15" />
+        <rect x="20" y="20" width="360" height="22" fill="#5CC0F2" fillOpacity="0.15" />
+        <rect x="20" y="278" width="360" height="22" fill="#5CC0F2" fillOpacity="0.15" />
+        <rect x="20" y="20" width="22" height="280" fill="#5CC0F2" fillOpacity="0.15" />
+        <rect x="358" y="20" width="22" height="280" fill="#5CC0F2" fillOpacity="0.15" />
         {/* membrane seam lines */}
-        <line x1="120" y1="40" x2="120" y2="280" stroke="#B1C0DA" strokeWidth="0.8" strokeDasharray="4 6" />
-        <line x1="200" y1="40" x2="200" y2="110" stroke="#B1C0DA" strokeWidth="0.8" strokeDasharray="4 6" />
-        <line x1="200" y1="185" x2="200" y2="280" stroke="#B1C0DA" strokeWidth="0.8" strokeDasharray="4 6" />
-        <line x1="280" y1="40" x2="280" y2="280" stroke="#B1C0DA" strokeWidth="0.8" strokeDasharray="4 6" />
-        <line x1="40" y1="160" x2="158" y2="160" stroke="#B1C0DA" strokeWidth="0.8" strokeDasharray="4 6" />
-        <line x1="242" y1="160" x2="360" y2="160" stroke="#B1C0DA" strokeWidth="0.8" strokeDasharray="4 6" />
+        <line x1="120" y1="40" x2="120" y2="280" stroke="#5CC0F2" strokeWidth="0.8" strokeDasharray="4 6" />
+        <line x1="200" y1="40" x2="200" y2="110" stroke="#5CC0F2" strokeWidth="0.8" strokeDasharray="4 6" />
+        <line x1="200" y1="185" x2="200" y2="280" stroke="#5CC0F2" strokeWidth="0.8" strokeDasharray="4 6" />
+        <line x1="280" y1="40" x2="280" y2="280" stroke="#5CC0F2" strokeWidth="0.8" strokeDasharray="4 6" />
+        <line x1="40" y1="160" x2="158" y2="160" stroke="#5CC0F2" strokeWidth="0.8" strokeDasharray="4 6" />
+        <line x1="242" y1="160" x2="360" y2="160" stroke="#5CC0F2" strokeWidth="0.8" strokeDasharray="4 6" />
         {/* drain — centre */}
-        <circle cx="200" cy="160" r="42" stroke="#B1C0DA" strokeWidth="1.2" />
-        <circle cx="200" cy="160" r="26" stroke="#B1C0DA" strokeWidth="1" />
-        <circle cx="200" cy="160" r="10" stroke="#B1C0DA" strokeWidth="1.2" />
-        <circle cx="200" cy="160" r="3" fill="#B1C0DA" fillOpacity="0.6" />
+        <circle cx="200" cy="160" r="42" stroke="#5CC0F2" strokeWidth="1.2" />
+        <circle cx="200" cy="160" r="26" stroke="#5CC0F2" strokeWidth="1" />
+        <circle cx="200" cy="160" r="10" stroke="#5CC0F2" strokeWidth="1.2" />
+        <circle cx="200" cy="160" r="3" fill="#5CC0F2" fillOpacity="0.6" />
         {/* fall lines to drain */}
-        <line x1="40" y1="40" x2="158" y2="118" stroke="#B1C0DA" strokeWidth="0.7" strokeDasharray="6 5" />
-        <line x1="360" y1="40" x2="242" y2="118" stroke="#B1C0DA" strokeWidth="0.7" strokeDasharray="6 5" />
-        <line x1="40" y1="280" x2="158" y2="202" stroke="#B1C0DA" strokeWidth="0.7" strokeDasharray="6 5" />
-        <line x1="360" y1="280" x2="242" y2="202" stroke="#B1C0DA" strokeWidth="0.7" strokeDasharray="6 5" />
+        <line x1="40" y1="40" x2="158" y2="118" stroke="#5CC0F2" strokeWidth="0.7" strokeDasharray="6 5" />
+        <line x1="360" y1="40" x2="242" y2="118" stroke="#5CC0F2" strokeWidth="0.7" strokeDasharray="6 5" />
+        <line x1="40" y1="280" x2="158" y2="202" stroke="#5CC0F2" strokeWidth="0.7" strokeDasharray="6 5" />
+        <line x1="360" y1="280" x2="242" y2="202" stroke="#5CC0F2" strokeWidth="0.7" strokeDasharray="6 5" />
         {/* corner brackets */}
-        <path d="M20 52 L20 20 L52 20" stroke="#B1C0DA" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-        <path d="M380 52 L380 20 L348 20" stroke="#B1C0DA" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-        <path d="M20 268 L20 300 L52 300" stroke="#B1C0DA" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-        <path d="M380 268 L380 300 L348 300" stroke="#B1C0DA" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        <path d="M20 52 L20 20 L52 20" stroke="#5CC0F2" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        <path d="M380 52 L380 20 L348 20" stroke="#5CC0F2" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        <path d="M20 268 L20 300 L52 300" stroke="#5CC0F2" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        <path d="M380 268 L380 300 L348 300" stroke="#5CC0F2" strokeWidth="1.8" fill="none" strokeLinecap="round" />
         {/* crosshair at drain */}
-        <line x1="200" y1="118" x2="200" y2="140" stroke="#B1C0DA" strokeWidth="0.8" />
-        <line x1="200" y1="180" x2="200" y2="202" stroke="#B1C0DA" strokeWidth="0.8" />
-        <line x1="158" y1="160" x2="178" y2="160" stroke="#B1C0DA" strokeWidth="0.8" />
-        <line x1="222" y1="160" x2="242" y2="160" stroke="#B1C0DA" strokeWidth="0.8" />
+        <line x1="200" y1="118" x2="200" y2="140" stroke="#5CC0F2" strokeWidth="0.8" />
+        <line x1="200" y1="180" x2="200" y2="202" stroke="#5CC0F2" strokeWidth="0.8" />
+        <line x1="158" y1="160" x2="178" y2="160" stroke="#5CC0F2" strokeWidth="0.8" />
+        <line x1="222" y1="160" x2="242" y2="160" stroke="#5CC0F2" strokeWidth="0.8" />
       </svg>
 
       {/* hover glow */}
@@ -369,7 +369,7 @@ function FlatRoofCard({ s }: { s: (typeof services)[0] }) {
       </div>
       <h3 className="display relative mt-7 text-2xl">{s.title}</h3>
       <p className="relative mt-3 text-[15px] leading-relaxed text-steel">{s.blurb}</p>
-      <div className="relative mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-blue-light/70">
+      <div className="relative mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-accent/70">
         <span>Specification</span>
         <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="transition-transform duration-500 group-hover:translate-x-1" aria-hidden>
           <path d="M2 6h8m0 0L7 3m3 3L7 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -385,78 +385,78 @@ function FlatRoofCard({ s }: { s: (typeof services)[0] }) {
 const bgPitched = (
   <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07] group-hover:opacity-[0.13] transition-opacity duration-500" viewBox="0 0 400 320" fill="none" preserveAspectRatio="xMidYMid slice">
     {/* Ridge */}
-    <line x1="0" y1="80" x2="400" y2="80" stroke="#B1C0DA" strokeWidth="2.5" />
+    <line x1="0" y1="80" x2="400" y2="80" stroke="#5CC0F2" strokeWidth="2.5" />
     {/* Rafters */}
     {[0,1,2,3,4,5].map(i => (
-      <line key={i} x1={i*80} y1="80" x2={i*80+40} y2="320" stroke="#B1C0DA" strokeWidth="0.7" strokeDasharray="4 5" />
+      <line key={i} x1={i*80} y1="80" x2={i*80+40} y2="320" stroke="#5CC0F2" strokeWidth="0.7" strokeDasharray="4 5" />
     ))}
     {/* Tile rows */}
     {[110,140,170,200,230,260,290,320].map((y,i) => (
       <g key={i}>
-        <line x1="0" y1={y} x2="400" y2={y} stroke="#B1C0DA" strokeWidth="0.8" />
+        <line x1="0" y1={y} x2="400" y2={y} stroke="#5CC0F2" strokeWidth="0.8" />
         {[0,1,2,3,4,5,6,7,8,9].map(j => (
-          <line key={j} x1={j*40 + (i%2===0?0:20)} y1={y} x2={j*40 + (i%2===0?0:20)} y2={y+30} stroke="#B1C0DA" strokeWidth="0.5" strokeOpacity="0.6" />
+          <line key={j} x1={j*40 + (i%2===0?0:20)} y1={y} x2={j*40 + (i%2===0?0:20)} y2={y+30} stroke="#5CC0F2" strokeWidth="0.5" strokeOpacity="0.6" />
         ))}
       </g>
     ))}
     {/* Hip lines */}
-    <line x1="0" y1="80" x2="0" y2="320" stroke="#B1C0DA" strokeWidth="1.5" />
-    <line x1="400" y1="80" x2="400" y2="320" stroke="#B1C0DA" strokeWidth="1.5" />
+    <line x1="0" y1="80" x2="0" y2="320" stroke="#5CC0F2" strokeWidth="1.5" />
+    <line x1="400" y1="80" x2="400" y2="320" stroke="#5CC0F2" strokeWidth="1.5" />
     {/* Corner brackets */}
-    <path d="M0 110 L0 80 L30 80" stroke="#B1C0DA" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-    <path d="M400 110 L400 80 L370 80" stroke="#B1C0DA" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M0 110 L0 80 L30 80" stroke="#5CC0F2" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M400 110 L400 80 L370 80" stroke="#5CC0F2" strokeWidth="1.8" fill="none" strokeLinecap="round" />
   </svg>
 );
 
 const bgRepairs = (
   <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07] group-hover:opacity-[0.13] transition-opacity duration-500" viewBox="0 0 400 320" fill="none" preserveAspectRatio="xMidYMid slice">
     {/* Surface grid */}
-    {[0,1,2,3,4].map(i => <line key={`h${i}`} x1="0" y1={i*80} x2="400" y2={i*80} stroke="#B1C0DA" strokeWidth="0.6" strokeOpacity="0.5" />)}
-    {[0,1,2,3,4,5].map(i => <line key={`v${i}`} x1={i*80} y1="0" x2={i*80} y2="320" stroke="#B1C0DA" strokeWidth="0.6" strokeOpacity="0.5" />)}
+    {[0,1,2,3,4].map(i => <line key={`h${i}`} x1="0" y1={i*80} x2="400" y2={i*80} stroke="#5CC0F2" strokeWidth="0.6" strokeOpacity="0.5" />)}
+    {[0,1,2,3,4,5].map(i => <line key={`v${i}`} x1={i*80} y1="0" x2={i*80} y2="320" stroke="#5CC0F2" strokeWidth="0.6" strokeOpacity="0.5" />)}
     {/* Crack lines */}
-    <path d="M120 60 L145 110 L130 150 L165 210 L150 260" stroke="#B1C0DA" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M145 110 L175 125 L195 105" stroke="#B1C0DA" strokeWidth="1" strokeLinecap="round" />
-    <path d="M130 150 L100 165 L90 190" stroke="#B1C0DA" strokeWidth="1" strokeLinecap="round" />
+    <path d="M120 60 L145 110 L130 150 L165 210 L150 260" stroke="#5CC0F2" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M145 110 L175 125 L195 105" stroke="#5CC0F2" strokeWidth="1" strokeLinecap="round" />
+    <path d="M130 150 L100 165 L90 190" stroke="#5CC0F2" strokeWidth="1" strokeLinecap="round" />
     {/* Repair patch — dashed outline */}
-    <rect x="100" y="90" width="120" height="140" stroke="#B1C0DA" strokeWidth="1.5" strokeDasharray="6 4" rx="4" />
+    <rect x="100" y="90" width="120" height="140" stroke="#5CC0F2" strokeWidth="1.5" strokeDasharray="6 4" rx="4" />
     {/* Patch fill hatching */}
     {[0,1,2,3,4,5,6].map(i => (
-      <line key={i} x1={100+i*20} y1="90" x2={100} y2={90+i*20} stroke="#B1C0DA" strokeWidth="0.5" strokeOpacity="0.5" />
+      <line key={i} x1={100+i*20} y1="90" x2={100} y2={90+i*20} stroke="#5CC0F2" strokeWidth="0.5" strokeOpacity="0.5" />
     ))}
     {[0,1,2,3,4,5,6,7].map(i => (
-      <line key={i} x1={220} y1={90+i*20} x2={220-i*20} y2="90" stroke="#B1C0DA" strokeWidth="0.5" strokeOpacity="0.5" />
+      <line key={i} x1={220} y1={90+i*20} x2={220-i*20} y2="90" stroke="#5CC0F2" strokeWidth="0.5" strokeOpacity="0.5" />
     ))}
     {/* Wrench icon */}
-    <circle cx="310" cy="80" r="22" stroke="#B1C0DA" strokeWidth="1.2" />
-    <path d="M298 68 L322 92 M310 58 L310 68 M300 92 L310 80" stroke="#B1C0DA" strokeWidth="1.4" strokeLinecap="round" />
+    <circle cx="310" cy="80" r="22" stroke="#5CC0F2" strokeWidth="1.2" />
+    <path d="M298 68 L322 92 M310 58 L310 68 M300 92 L310 80" stroke="#5CC0F2" strokeWidth="1.4" strokeLinecap="round" />
   </svg>
 );
 
 const bgChimney = (
   <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07] group-hover:opacity-[0.13] transition-opacity duration-500" viewBox="0 0 400 320" fill="none" preserveAspectRatio="xMidYMid slice">
     {/* Chimney stack outline */}
-    <rect x="140" y="20" width="120" height="240" stroke="#B1C0DA" strokeWidth="2" rx="2" />
+    <rect x="140" y="20" width="120" height="240" stroke="#5CC0F2" strokeWidth="2" rx="2" />
     {/* Brick courses */}
     {Array.from({length:12}, (_,i) => i).map(i => (
       <g key={i}>
-        <line x1="140" y1={20+i*20} x2="260" y2={20+i*20} stroke="#B1C0DA" strokeWidth="0.7" />
+        <line x1="140" y1={20+i*20} x2="260" y2={20+i*20} stroke="#5CC0F2" strokeWidth="0.7" />
         {[0,1,2,3].map(j => (
-          <line key={j} x1={140 + j*30 + (i%2===0?0:15)} y1={20+i*20} x2={140 + j*30 + (i%2===0?0:15)} y2={40+i*20} stroke="#B1C0DA" strokeWidth="0.5" strokeOpacity="0.6" />
+          <line key={j} x1={140 + j*30 + (i%2===0?0:15)} y1={20+i*20} x2={140 + j*30 + (i%2===0?0:15)} y2={40+i*20} stroke="#5CC0F2" strokeWidth="0.5" strokeOpacity="0.6" />
         ))}
       </g>
     ))}
     {/* Flue liner — inner */}
-    <rect x="170" y="30" width="60" height="220" stroke="#B1C0DA" strokeWidth="1" strokeDasharray="4 3" rx="2" />
+    <rect x="170" y="30" width="60" height="220" stroke="#5CC0F2" strokeWidth="1" strokeDasharray="4 3" rx="2" />
     {/* Cap / pot */}
-    <rect x="128" y="10" width="144" height="14" stroke="#B1C0DA" strokeWidth="1.5" rx="2" />
+    <rect x="128" y="10" width="144" height="14" stroke="#5CC0F2" strokeWidth="1.5" rx="2" />
     {/* Haunching / flashing at base */}
-    <path d="M110 260 L140 260 L140 280 L260 280 L260 260 L290 260" stroke="#B1C0DA" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M110 260 L140 260 L140 280 L260 280 L260 260 L290 260" stroke="#5CC0F2" strokeWidth="1.8" strokeLinecap="round" />
     {/* Lead flashing lines */}
-    <path d="M110 260 Q100 255 95 245" stroke="#B1C0DA" strokeWidth="1" strokeLinecap="round" strokeDasharray="4 3" />
-    <path d="M290 260 Q300 255 305 245" stroke="#B1C0DA" strokeWidth="1" strokeLinecap="round" strokeDasharray="4 3" />
+    <path d="M110 260 Q100 255 95 245" stroke="#5CC0F2" strokeWidth="1" strokeLinecap="round" strokeDasharray="4 3" />
+    <path d="M290 260 Q300 255 305 245" stroke="#5CC0F2" strokeWidth="1" strokeLinecap="round" strokeDasharray="4 3" />
     {/* Corner marks */}
-    <path d="M140 40 L140 20 L160 20" stroke="#B1C0DA" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-    <path d="M260 40 L260 20 L240 20" stroke="#B1C0DA" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+    <path d="M140 40 L140 20 L160 20" stroke="#5CC0F2" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+    <path d="M260 40 L260 20 L240 20" stroke="#5CC0F2" strokeWidth="1.5" strokeLinecap="round" fill="none" />
   </svg>
 );
 
@@ -464,29 +464,29 @@ const bgFascias = (
   <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07] group-hover:opacity-[0.13] transition-opacity duration-500" viewBox="0 0 400 320" fill="none" preserveAspectRatio="xMidYMid slice">
     {/* Rafter feet across top */}
     {[0,1,2,3,4,5,6].map(i => (
-      <rect key={i} x={i*60-10} y="20" width="36" height="80" stroke="#B1C0DA" strokeWidth="0.8" rx="2" />
+      <rect key={i} x={i*60-10} y="20" width="36" height="80" stroke="#5CC0F2" strokeWidth="0.8" rx="2" />
     ))}
     {/* Fascia board — horizontal */}
-    <rect x="0" y="100" width="400" height="30" stroke="#B1C0DA" strokeWidth="2" />
-    <line x1="0" y1="112" x2="400" y2="112" stroke="#B1C0DA" strokeWidth="0.6" strokeDasharray="3 4" />
+    <rect x="0" y="100" width="400" height="30" stroke="#5CC0F2" strokeWidth="2" />
+    <line x1="0" y1="112" x2="400" y2="112" stroke="#5CC0F2" strokeWidth="0.6" strokeDasharray="3 4" />
     {/* Soffit — underside panel */}
-    <rect x="0" y="130" width="400" height="40" stroke="#B1C0DA" strokeWidth="1.5" />
+    <rect x="0" y="130" width="400" height="40" stroke="#5CC0F2" strokeWidth="1.5" />
     {/* Soffit vent slots */}
     {[0,1,2,3,4,5,6].map(i => (
-      <rect key={i} x={20+i*56} y="140" width="30" height="14" stroke="#B1C0DA" strokeWidth="0.8" rx="3" />
+      <rect key={i} x={20+i*56} y="140" width="30" height="14" stroke="#5CC0F2" strokeWidth="0.8" rx="3" />
     ))}
     {/* Gutter profile */}
-    <path d="M0 170 Q200 200 400 170" stroke="#B1C0DA" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-    <path d="M0 170 Q200 215 400 170" stroke="#B1C0DA" strokeWidth="1" fill="none" strokeDasharray="4 4" />
+    <path d="M0 170 Q200 200 400 170" stroke="#5CC0F2" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+    <path d="M0 170 Q200 215 400 170" stroke="#5CC0F2" strokeWidth="1" fill="none" strokeDasharray="4 4" />
     {/* Downpipe */}
-    <rect x="350" y="190" width="20" height="130" stroke="#B1C0DA" strokeWidth="1.5" rx="3" />
-    <ellipse cx="360" cy="190" rx="10" ry="5" stroke="#B1C0DA" strokeWidth="1.2" />
+    <rect x="350" y="190" width="20" height="130" stroke="#5CC0F2" strokeWidth="1.5" rx="3" />
+    <ellipse cx="360" cy="190" rx="10" ry="5" stroke="#5CC0F2" strokeWidth="1.2" />
     {/* Fixing screws */}
     {[40,120,200,280,360].map(x => (
-      <circle key={x} cx={x} cy="115" r="3" stroke="#B1C0DA" strokeWidth="1" />
+      <circle key={x} cx={x} cy="115" r="3" stroke="#5CC0F2" strokeWidth="1" />
     ))}
     {/* Corner bracket */}
-    <path d="M0 130 L0 100 L30 100" stroke="#B1C0DA" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+    <path d="M0 130 L0 100 L30 100" stroke="#5CC0F2" strokeWidth="1.8" fill="none" strokeLinecap="round" />
   </svg>
 );
 
@@ -494,22 +494,22 @@ const bgLeadwork = (
   <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07] group-hover:opacity-[0.13] transition-opacity duration-500" viewBox="0 0 400 320" fill="none" preserveAspectRatio="xMidYMid slice">
     {/* Lead rolls / bossed sheet rows */}
     {[0,1,2,3,4,5,6].map(i => (
-      <path key={i} d={`M0 ${40+i*42} Q100 ${28+i*42} 200 ${40+i*42} Q300 ${52+i*42} 400 ${40+i*42}`} stroke="#B1C0DA" strokeWidth={i===0||i===6?"2":"1"} fill="none" strokeLinecap="round" />
+      <path key={i} d={`M0 ${40+i*42} Q100 ${28+i*42} 200 ${40+i*42} Q300 ${52+i*42} 400 ${40+i*42}`} stroke="#5CC0F2" strokeWidth={i===0||i===6?"2":"1"} fill="none" strokeLinecap="round" />
     ))}
     {/* Lap joints — vertical seams */}
     {[80,160,240,320].map(x => (
-      <line key={x} x1={x} y1="40" x2={x} y2="290" stroke="#B1C0DA" strokeWidth="1.5" strokeDasharray="5 4" />
+      <line key={x} x1={x} y1="40" x2={x} y2="290" stroke="#5CC0F2" strokeWidth="1.5" strokeDasharray="5 4" />
     ))}
     {/* Flashing step detail — left */}
-    <path d="M20 80 L20 60 L60 60 L60 100 L100 100 L100 140 L140 140 L140 180" stroke="#B1C0DA" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M20 80 L20 60 L60 60 L60 100 L100 100 L100 140 L140 140 L140 180" stroke="#5CC0F2" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     {/* Flashing detail — right */}
-    <path d="M380 80 L380 60 L340 60 L340 100 L300 100 L300 140 L260 140 L260 180" stroke="#B1C0DA" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M380 80 L380 60 L340 60 L340 100 L300 100 L300 140 L260 140 L260 180" stroke="#5CC0F2" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     {/* Bossed corners — circles at intersections */}
     {[[80,82],[160,124],[240,82],[320,124]].map(([x,y],i) => (
-      <circle key={i} cx={x} cy={y} r="6" stroke="#B1C0DA" strokeWidth="1.2" />
+      <circle key={i} cx={x} cy={y} r="6" stroke="#5CC0F2" strokeWidth="1.2" />
     ))}
     {/* Roll cap at top */}
-    <ellipse cx="200" cy="42" rx="200" ry="8" stroke="#B1C0DA" strokeWidth="1" strokeDasharray="4 3" />
+    <ellipse cx="200" cy="42" rx="200" ry="8" stroke="#5CC0F2" strokeWidth="1" strokeDasharray="4 3" />
   </svg>
 );
 
@@ -530,7 +530,7 @@ function DesignCard({ s, bg }: { s: (typeof services)[0]; bg: React.ReactNode })
       </div>
       <h3 className="display relative mt-7 text-2xl">{s.title}</h3>
       <p className="relative mt-3 text-[15px] leading-relaxed text-steel">{s.blurb}</p>
-      <div className="relative mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-blue-light/70">
+      <div className="relative mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-accent/70">
         <span>Specification</span>
         <svg width="10" height="10" viewBox="0 0 12 12" fill="none" className="transition-transform duration-500 group-hover:translate-x-1" aria-hidden>
           <path d="M2 6h8m0 0L7 3m3 3L7 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -565,7 +565,7 @@ export function Services() {
 
       <div
         className="absolute inset-0 -z-10"
-        style={{ background: "linear-gradient(180deg, rgba(27,35,48,1) 0%, rgba(41,52,68,1) 100%)" }}
+        style={{ background: "linear-gradient(180deg, rgba(15,40,62,1) 0%, rgba(22,52,80,1) 100%)" }}
       />
 
 
@@ -576,7 +576,7 @@ export function Services() {
             <motion.h2 variants={fadeUp} className="display mt-6 max-w-3xl text-balance text-4xl leading-[1.05] sm:text-5xl md:text-[56px]">
               Every roofing job,
               <br />
-              <span className="text-blue-light/80">one trusted team.</span>
+              <span className="text-accent/80">one trusted team.</span>
             </motion.h2>
           </div>
           <motion.p variants={fadeUp} className="max-w-sm text-sm text-steel">

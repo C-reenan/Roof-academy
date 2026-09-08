@@ -17,12 +17,12 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Roof Installations Ltd — UK Flat Roofing Specialists",
+  title: "Roof Academy Ltd — UK Flat Roofing Specialists",
   description:
     "Birmingham-founded, UK-wide flat-roofing specialists. CSCS certified, LRWA accredited, manufacturer-backed guarantees on every install.",
-  metadataBase: new URL("https://roofinstallationsltd.co.uk"),
+  metadataBase: new URL("https://roofacademyltd.co.uk"),
   openGraph: {
-    title: "Roof Installations Ltd — UK Flat Roofing Specialists",
+    title: "Roof Academy Ltd — UK Flat Roofing Specialists",
     description:
       "Hot melt, single ply, cold-applied liquids, built-up felt, cappings, green roofs. One specialist team.",
     type: "website",
@@ -36,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="bg-navy-deep text-white antialiased overflow-x-hidden">
+      <body className="bg-navy-deep text-accent antialiased overflow-x-hidden">
         {children}
       </body>
     </html>

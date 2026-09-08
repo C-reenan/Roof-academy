@@ -29,7 +29,7 @@ export function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 90% 60% at 50% 30%, rgba(41,52,68,0.95) 0%, rgba(27,35,48,1) 65%)",
+              "radial-gradient(ellipse 90% 60% at 50% 30%, rgba(22,52,80,0.95) 0%, rgba(15,40,62,1) 65%)",
           }}
         />
         <div className="absolute inset-0 grid-bg opacity-70" />
@@ -40,7 +40,7 @@ export function Hero() {
           className="absolute inset-x-0 bottom-0 h-48"
           style={{
             background:
-              "linear-gradient(180deg, transparent, rgba(27,35,48,1))",
+              "linear-gradient(180deg, transparent, rgba(15,40,62,1))",
           }}
         />
       </div>
@@ -57,7 +57,7 @@ export function Hero() {
       >
         <motion.path
           d="M 100 280 L 600 60 L 1100 280"
-          stroke="#B1C0DA"
+          stroke="#5CC0F2"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -67,7 +67,7 @@ export function Hero() {
         />
         <motion.path
           d="M 200 280 L 600 110 L 1000 280"
-          stroke="#B1C0DA"
+          stroke="#5CC0F2"
           strokeWidth="1"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -152,7 +152,7 @@ export function Hero() {
           </a>
           <a
             href="#services"
-            className="inline-flex items-center gap-2 rounded-full border border-blue-light/25 bg-white/[0.03] px-7 py-3.5 text-[15px] font-medium text-white transition-colors hover:border-blue-light/50 hover:bg-white/[0.06]"
+            className="inline-flex items-center gap-2 rounded-full border border-blue-light/25 bg-white/[0.03] px-7 py-3.5 text-[15px] font-medium text-accent transition-colors hover:border-blue-light/50 hover:bg-white/[0.06]"
           >
             See our services
           </a>

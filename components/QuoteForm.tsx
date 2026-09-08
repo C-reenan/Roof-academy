@@ -61,24 +61,24 @@ export function QuoteForm() {
         <svg width="52" height="52" viewBox="0 0 56 56" fill="none" aria-hidden>
           <motion.circle
             cx="28" cy="28" r="24"
-            stroke="#B1C0DA" strokeWidth="2" fill="rgba(177,192,218,0.08)"
+            stroke="#5CC0F2" strokeWidth="2" fill="rgba(92,192,242,0.08)"
             initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
             transition={{ duration: 0.8, ease: cinematicEase }}
           />
           <motion.path
             d="M16 28 L25 37 L40 20"
-            stroke="#B1C0DA" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+            stroke="#5CC0F2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
             initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
             transition={{ duration: 0.6, ease: cinematicEase, delay: 0.4 }}
           />
         </svg>
-        <p className="text-xl font-semibold text-white">Quote request sent!</p>
+        <p className="text-xl font-semibold text-accent">Quote request sent!</p>
         <p className="max-w-sm text-[15px] text-steel">
           We&apos;ll review your details and be in touch within one working day with a free, no-obligation quote.
         </p>
         <button
           onClick={() => setStatus("idle")}
-          className="mt-2 text-[13px] text-blue-light/70 underline underline-offset-4 hover:text-white transition-colors"
+          className="mt-2 text-[13px] text-accent/70 underline underline-offset-4 hover:text-accent transition-colors"
         >
           Submit another request
         </button>
@@ -87,7 +87,7 @@ export function QuoteForm() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-blue-light/[0.18] bg-white/[0.04] px-4 py-3.5 text-[14px] text-white placeholder-steel/50 outline-none transition focus:border-blue-light/50 focus:bg-white/[0.07]";
+    "w-full rounded-xl border border-blue-light/[0.18] bg-white/[0.04] px-4 py-3.5 text-[14px] text-accent placeholder-steel/50 outline-none transition focus:border-blue-light/50 focus:bg-white/[0.07]";
   const labelClass =
     "text-[11px] font-semibold uppercase tracking-[0.22em] text-steel";
 
@@ -162,7 +162,7 @@ export function QuoteForm() {
         >
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
-              stroke="#B1C0DA" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              stroke="#5CC0F2" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <span className="text-[13px] text-steel">
             {files.length > 0
@@ -208,7 +208,7 @@ export function QuoteForm() {
                   </svg>
                 </button>
                 {/* File name tooltip */}
-                <div className="absolute inset-x-0 bottom-0 truncate bg-black/60 px-1.5 py-1 text-[10px] text-white/80 opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="absolute inset-x-0 bottom-0 truncate bg-black/60 px-1.5 py-1 text-[10px] text-accent/80 opacity-0 transition-opacity group-hover:opacity-100">
                   {file.name}
                 </div>
               </div>

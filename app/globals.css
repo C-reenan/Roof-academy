@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy-deep: #1b2330;
-  --color-navy: #293444;
-  --color-blue-deep: #263140;
-  --color-blue-light: #b1c0da;
-  --color-steel: #708199;
-  --color-off-white: #f7f7f7;
-  --color-rain: #a4a4a4;
-  --color-accent: #f4b400;
+  --color-navy-deep: #0A1B2E;
+  --color-navy: #102A42;
+  --color-blue-deep: #06121F;
+  --color-blue-light: #5CC0F2;
+  --color-steel: #9AD597;
+  --color-off-white: #ffffff;
+  --color-rain: #EAF4FC;
+  --color-accent: #50B94E;
 
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-eyebrow: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
@@ -18,15 +18,20 @@
 
 :root {
   color-scheme: dark;
-  --hairline: rgba(177, 192, 218, 0.18);
-  --hairline-strong: rgba(177, 192, 218, 0.32);
-  --glass: rgba(255, 255, 255, 0.04);
+  --hairline: rgba(92, 192, 242, 0.42);
+  --hairline-strong: rgba(92, 192, 242, 0.62);
+  --glass: rgba(92, 192, 242, 0.07);
 }
 
 html,
 body {
-  background: var(--color-navy-deep);
-  color: #fff;
+  background:
+    radial-gradient(1100px 720px at 50% -8%, rgba(92, 192, 242, 0.30), transparent 62%),
+    radial-gradient(900px 620px at 88% 12%, rgba(92, 192, 242, 0.16), transparent 55%),
+    radial-gradient(820px 620px at 8% 78%, rgba(80, 185, 78, 0.10), transparent 58%),
+    var(--color-navy-deep);
+  background-attachment: fixed;
+  color: #50B94E;
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -34,7 +39,7 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(177, 192, 218, 0.35);
+  background: rgba(80, 185, 78, 0.45);
   color: #fff;
 }
 
@@ -46,7 +51,7 @@ body {
     font-size: 0.78rem;
     letter-spacing: 0.32em;
     text-transform: uppercase;
-    color: var(--color-blue-light);
+    color: var(--color-accent);
   }
 
   .text-balance {
@@ -68,8 +73,8 @@ body {
 
   .grid-bg {
     background-image:
-      linear-gradient(rgba(177, 192, 218, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(177, 192, 218, 0.04) 1px, transparent 1px);
+      linear-gradient(rgba(92, 192, 242, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(92, 192, 242, 0.09) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   }

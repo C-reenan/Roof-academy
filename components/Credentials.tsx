@@ -36,9 +36,9 @@ function Tick({ delay = 0 }: { delay?: number }) {
         cx="28"
         cy="28"
         r="24"
-        stroke="#B1C0DA"
+        stroke="#5CC0F2"
         strokeWidth="2"
-        fill="rgba(177,192,218,0.06)"
+        fill="rgba(92,192,242,0.06)"
         initial={{ pathLength: 0, opacity: 0 }}
         whileInView={{ pathLength: 1, opacity: 1 }}
         viewport={{ once: true, amount: 0.5 }}
@@ -46,7 +46,7 @@ function Tick({ delay = 0 }: { delay?: number }) {
       />
       <motion.path
         d="M16 28 L25 37 L40 20"
-        stroke="#B1C0DA"
+        stroke="#5CC0F2"
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -70,13 +70,13 @@ export function Credentials() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "linear-gradient(160deg, rgba(41,52,68,1) 0%, rgba(27,35,48,1) 100%)",
+            "linear-gradient(160deg, rgba(22,52,80,1) 0%, rgba(15,40,62,1) 100%)",
         }}
       />
       <div
         aria-hidden
         className="absolute left-1/2 top-1/2 -z-10 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-3xl"
-        style={{ background: "radial-gradient(circle, #B1C0DA 0%, transparent 60%)" }}
+        style={{ background: "radial-gradient(circle, #5CC0F2 0%, transparent 60%)" }}
       />
 
       <motion.div
@@ -93,7 +93,7 @@ export function Credentials() {
         >
           Trusted, insured, experienced.
           <br />
-          <span className="text-blue-light/80">Work that lasts.</span>
+          <span className="text-accent/80">Work that lasts.</span>
         </motion.h2>
 
         <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">

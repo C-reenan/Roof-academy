@@ -24,9 +24,9 @@ export default function Page() {
       transform: "translateX(-50%)",
       width: "700px",
       height: "700px",
-      background: "#ff6a00",
-      opacity: "0.15",
-      filter: "blur(140px)",
+      background: "#5CC0F2",
+      opacity: "0.22",
+      filter: "blur(150px)",
       zIndex: "0"
       
     }}
@@ -45,8 +45,8 @@ export default function Page() {
 
 <section
   id="quote"
-  className="relative isolate overflow-hidden py-32 md:py-40"
-  style={{ background: "linear-gradient(180deg, rgba(27,35,48,1) 0%, rgba(20,27,38,1) 100%)" }}
+  className="relative isolate overflow-hidden py-16 md:py-24"
+  style={{ background: "linear-gradient(180deg, rgba(13,35,56,1) 0%, rgba(20,51,82,1) 100%)" }}
 >
   {/* subtle glow blob */}
   <div
@@ -54,7 +54,7 @@ export default function Page() {
     style={{
       position: "absolute", top: "0", left: "50%", transform: "translateX(-50%)",
       width: "700px", height: "500px",
-      background: "radial-gradient(ellipse, rgba(177,192,218,0.07) 0%, transparent 70%)",
+      background: "radial-gradient(ellipse, rgba(92,192,242,0.12) 0%, transparent 70%)",
       pointerEvents: "none", zIndex: 0,
     }}
   />
@@ -64,7 +64,7 @@ export default function Page() {
     <p className="eyebrow">Free quote</p>
     <h2 className="display mt-6 text-balance text-4xl leading-[1.04] sm:text-5xl md:text-[56px]">
       Tell us about<br />
-      <span className="text-blue-light/80">your roof.</span>
+      <span className="text-accent/80">your roof.</span>
     </h2>
 
     <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-steel">
@@ -80,7 +80,7 @@ export default function Page() {
           className="inline-flex items-center gap-1.5 rounded-full border border-blue-light/[0.18] bg-white/[0.04] px-4 py-1.5 text-[12px] font-medium tracking-wide text-steel"
         >
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden>
-            <path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#B1C0DA" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#5CC0F2" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           {t}
         </span>
@@ -91,32 +91,6 @@ export default function Page() {
 
     <div className="mt-10">
       <QuoteForm />
-    </div>
-  </div>
-</section>
-
-<section
-  id="book-call"
-  className="relative isolate overflow-hidden py-32 md:py-40"
-  style={{ background: "linear-gradient(180deg, rgba(20,27,38,1) 0%, rgba(27,35,48,1) 100%)" }}
->
-  <div className="mx-auto max-w-5xl px-6 lg:px-10">
-    <p className="eyebrow">Prefer to talk?</p>
-    <h2 className="display mt-6 text-balance text-4xl leading-[1.04] sm:text-5xl md:text-[56px]">
-      Book a call<br />
-      <span className="text-blue-light/80">at a time that suits you.</span>
-    </h2>
-    <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-steel">
-      Rather speak to someone directly? Pick a slot below and we&apos;ll call you at your chosen time — no waiting around, no call centres, just a straight conversation with the team.
-    </p>
-    <div className="mt-12 overflow-hidden rounded-2xl border border-blue-light/[0.16] bg-white/[0.02]">
-      <iframe
-        src="https://calendly.com/ontheway09/charlie"
-        width="100%"
-        height="700"
-        frameBorder="0"
-        title="Book a call with Roof Academy Ltd"
-      />
     </div>
   </div>
 </section>

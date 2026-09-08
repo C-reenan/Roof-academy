@@ -17,12 +17,12 @@ export function Nav() {
   const bg = useTransform(
     scrollY,
     [0, 80],
-    ["rgba(27, 35, 48, 0)", "rgba(27, 35, 48, 0.72)"],
+    ["rgba(12, 30, 50, 0)", "rgba(12, 30, 50, 0.72)"],
   );
   const border = useTransform(
     scrollY,
     [0, 80],
-    ["rgba(177, 192, 218, 0)", "rgba(177, 192, 218, 0.14)"],
+    ["rgba(92, 192, 242, 0)", "rgba(92, 192, 242, 0.35)"],
   );
 
   return (
@@ -40,29 +40,14 @@ export function Nav() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: cinematicEase }}
-          className="flex items-center gap-2.5"
+          className="flex items-center"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
-            <path
-              d="M3 13 L12 4 L21 13"
-              stroke="#B1C0DA"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M6 12 V20 H18 V12"
-              stroke="#B1C0DA"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity="0.55"
-            />
-          </svg>
-          <span className="text-[15px] font-semibold tracking-tight text-white">
-            Roof Academy
-            <span className="text-blue-light/70"> Ltd</span>
-          </span>
+          <img
+            src="/roof-academy-logo.png"
+            alt="Roof Academy Ltd"
+            className="h-12 w-auto select-none"
+            draggable={false}
+          />
         </motion.a>
 
         <nav className="ml-auto hidden items-center gap-8 md:flex">
@@ -77,7 +62,7 @@ export function Nav() {
                 ease: cinematicEase,
                 delay: 0.1 + i * 0.05,
               }}
-              className="text-[13.5px] text-blue-light/70 transition-colors hover:text-white"
+              className="text-[13.5px] text-accent/70 transition-colors hover:text-accent"
             >
               {l.label}
             </motion.a>
@@ -89,7 +74,7 @@ export function Nav() {
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: cinematicEase, delay: 0.3 }}
-          className="group relative inline-flex items-center gap-2 rounded-full border border-blue-light/30 bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-white transition-all hover:border-blue-light/60 hover:bg-white/[0.08]"
+          className="group relative inline-flex items-center gap-2 rounded-full border border-blue-light/30 bg-white/[0.04] px-4 py-2 text-[13px] font-medium text-accent transition-all hover:border-blue-light/60 hover:bg-white/[0.08]"
         >
           Get a quote
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>

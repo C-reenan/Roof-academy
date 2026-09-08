@@ -22,7 +22,7 @@ export function Projects() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "linear-gradient(180deg, rgba(27,35,48,1) 0%, rgba(41,52,68,1) 100%)",
+            "linear-gradient(180deg, rgba(15,40,62,1) 0%, rgba(22,52,80,1) 100%)",
         }}
       />
 
@@ -42,11 +42,11 @@ export function Projects() {
             >
               Recent jobs across
               <br />
-              <span className="text-blue-light/80">Birmingham & the Midlands.</span>
+              <span className="text-accent/80">Birmingham & the Midlands.</span>
             </motion.h2>
           </div>
           <motion.div variants={fadeUp} className="text-sm text-steel">
-            <span className="display text-2xl text-blue-light">5.0★</span>
+            <span className="display text-2xl text-accent">5.0★</span>
             <div className="mt-1 uppercase tracking-[0.2em]">25 reviews</div>
           </motion.div>
         </div>
@@ -90,7 +90,7 @@ export function Projects() {
                   height="18"
                   viewBox="0 0 18 18"
                   fill="none"
-                  className="shrink-0 text-blue-light/60 transition-transform duration-500 group-hover:translate-x-2 group-hover:text-white"
+                  className="shrink-0 text-accent/60 transition-transform duration-500 group-hover:translate-x-2 group-hover:text-accent"
                   aria-hidden
                 >
                   <path

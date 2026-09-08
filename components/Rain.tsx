@@ -55,7 +55,7 @@ export function Rain({
             left: `${d.left}%`,
             height: `${d.length}px`,
             background:
-              "linear-gradient(180deg, transparent, rgba(177,192,218,0.85))",
+              "linear-gradient(180deg, transparent, rgba(92,192,242,0.85))",
             transform: "rotate(8deg)",
             opacity: d.opacity,
             animation: `rainfall ${d.duration}s linear ${d.delay}s infinite`,

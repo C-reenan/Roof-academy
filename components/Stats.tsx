@@ -64,7 +64,7 @@ export function Stats() {
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "linear-gradient(160deg, rgba(41,52,68,1) 0%, rgba(27,35,48,1) 100%)",
+            "linear-gradient(160deg, rgba(22,52,80,1) 0%, rgba(15,40,62,1) 100%)",
         }}
       />
       <div className="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-blue-light/30 to-transparent" />
@@ -84,7 +84,7 @@ export function Stats() {
           >
             Roof Academy
             <br />
-            <span className="text-blue-light/80">Ltd.</span>
+            <span className="text-accent/80">Ltd.</span>
           </motion.h2>
           <motion.div
             variants={fadeUp}
@@ -119,7 +119,7 @@ export function Stats() {
               variants={fadeUp}
               className="bg-navy-deep p-8 md:p-10"
             >
-              <div className="display text-5xl text-blue-light md:text-6xl">
+              <div className="display text-5xl text-accent md:text-6xl">
                 {s.value}
               </div>
               <div className="mt-3 text-xs uppercase tracking-[0.2em] text-steel">
