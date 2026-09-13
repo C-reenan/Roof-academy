@@ -234,10 +234,10 @@ function ServiceCard({ s }: { s: (typeof services)[number] }) {
 
 export function Services() {
   return (
-    <section id="services" className="relative isolate overflow-hidden py-32 md:py-44">
+    <section id="services" className="relative isolate overflow-hidden py-24 md:py-36">
       <div
         className="absolute inset-0 -z-10"
-        style={{ background: "linear-gradient(180deg, rgba(15,40,62,1) 0%, rgba(22,52,80,1) 100%)" }}
+        style={{ background: "linear-gradient(180deg, rgba(15,40,62,0.82) 0%, rgba(22,52,80,0.82) 100%)" }}
       />
 
       <motion.div variants={stagger(0.06)} {...inView} className="mx-auto max-w-7xl px-6 lg:px-10">

@@ -74,6 +74,15 @@ body {
     text-wrap: balance;
   }
 
+  /* Hide scrollbar for swipe carousels while keeping scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
   .glass {
     background: var(--glass);
     border: 1px solid var(--hairline);

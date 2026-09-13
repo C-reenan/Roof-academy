@@ -2,19 +2,20 @@
 
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Hook } from "@/components/Hook";
-import { Stats } from "@/components/Stats";
+import { WhyUs } from "@/components/WhyUs";
 import { Services } from "@/components/Services";
-import { Credentials } from "@/components/Credentials";
 import { Projects } from "@/components/Projects";
 import { Gallery } from "@/components/Gallery";
 import { QuoteForm } from "@/components/QuoteForm";
-import { CTA } from "@/components/CTA";
+import { Backdrop } from "@/components/Backdrop";
 import { Footer } from "@/components/Footer";
 
 export default function Page() {
   return (
-      <main className="relative"> 
+      <main className="relative">
+
+  {/* Global animated backdrop — rain, brick texture, drifting cracks */}
+  <Backdrop />
 
   <div
     style={{
@@ -28,17 +29,15 @@ export default function Page() {
       opacity: "0.22",
       filter: "blur(150px)",
       zIndex: "0"
-      
+
     }}
   />
 
-  
+
       <Nav />
       <Hero />
-      <Hook />
-      <Stats />
+      <WhyUs />
       <Services />
-      <Credentials />
       <Projects />
       <Gallery />
 
@@ -46,7 +45,7 @@ export default function Page() {
 <section
   id="quote"
   className="relative isolate overflow-hidden py-16 md:py-24"
-  style={{ background: "linear-gradient(180deg, rgba(13,35,56,1) 0%, rgba(20,51,82,1) 100%)" }}
+  style={{ background: "linear-gradient(180deg, rgba(13,35,56,0.84) 0%, rgba(20,51,82,0.84) 100%)" }}
 >
   {/* subtle glow blob */}
   <div

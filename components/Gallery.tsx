@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { cinematicEase, fadeUp, inView, stagger } from "@/lib/motion";
 import { galleryAlbums, type GalleryAlbum } from "@/lib/gallery-data";
 
@@ -16,36 +16,73 @@ function albumLabel(a: GalleryAlbum) {
 export function Gallery() {
   const [openAlbum, setOpenAlbum] = useState<GalleryAlbum | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const scrollByCards = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const amount = Math.min(el.clientWidth * 0.8, 380);
+    el.scrollBy({ left: dir * amount, behavior: "smooth" });
+  };
 
   return (
-    <section id="gallery" className="relative isolate overflow-hidden py-32 md:py-40">
-      <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(22,52,80,1) 0%, rgba(15,40,62,1) 100%)" }} />
+    <section id="gallery" className="relative isolate overflow-hidden py-24 md:py-36">
+      <div
+        className="absolute inset-0 -z-10"
+        style={{ background: "linear-gradient(180deg, rgba(22,52,80,0.82) 0%, rgba(15,40,62,0.86) 100%)" }}
+      />
 
       <motion.div variants={stagger(0.08)} {...inView} className="mx-auto max-w-7xl px-6 lg:px-10">
-        <motion.p variants={fadeUp} className="eyebrow">Our work</motion.p>
-        <motion.h2
-          variants={fadeUp}
-          className="display mt-6 max-w-2xl text-balance text-4xl leading-[1.04] sm:text-5xl md:text-[56px]"
-        >
-          Jobs completed across
-          <br />
-          <span className="text-accent/80">Birmingham & beyond.</span>
-        </motion.h2>
-        <motion.p variants={fadeUp} className="mt-5 max-w-xl text-steel">
-          Browse our recent work by service. Tap any album to see the full set of photos from that job.
-        </motion.p>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <motion.p variants={fadeUp} className="eyebrow">Our work</motion.p>
+            <motion.h2
+              variants={fadeUp}
+              className="display mt-5 max-w-2xl text-balance text-3xl leading-[1.06] sm:text-4xl md:text-5xl"
+            >
+              Jobs completed across
+              <br />
+              <span className="text-accent/80">Birmingham & beyond.</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="mt-4 max-w-xl text-[15px] text-steel">
+              Swipe through our recent work by service. Tap any album to see the full set of photos.
+            </motion.p>
+          </div>
 
-        {/* Album grid — one card per service type */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Desktop carousel controls */}
+          <motion.div variants={fadeUp} className="hidden shrink-0 items-center gap-3 md:flex">
+            <button
+              onClick={() => scrollByCards(-1)}
+              aria-label="Previous"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-blue-light/25 bg-white/[0.04] text-accent transition-colors hover:border-blue-light/60 hover:bg-white/[0.08]"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+            <button
+              onClick={() => scrollByCards(1)}
+              aria-label="Next"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-blue-light/25 bg-white/[0.04] text-accent transition-colors hover:border-blue-light/60 hover:bg-white/[0.08]"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </motion.div>
+        </div>
+
+        {/* Horizontal swipe carousel */}
+        <div
+          ref={trackRef}
+          className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4"
+          style={{ scrollbarWidth: "none" }}
+        >
           {albums.map((album, i) => (
             <motion.button
               key={album.slug}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, ease: cinematicEase, delay: i * 0.05 }}
+              transition={{ duration: 0.6, ease: cinematicEase, delay: i * 0.04 }}
               onClick={() => setOpenAlbum(album)}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-blue-light/[0.14] bg-white/[0.03] text-left shadow-elev transition-[box-shadow,border-color] duration-500 hover:border-blue-light/[0.30] hover:shadow-lift"
+              className="group relative aspect-[4/3] w-[78vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-blue-light/[0.14] bg-white/[0.03] text-left shadow-elev transition-[box-shadow,border-color] duration-500 hover:border-blue-light/[0.30] hover:shadow-lift sm:w-[340px]"
             >
               <img
                 src={album.photos[0]}
@@ -67,6 +104,12 @@ export function Gallery() {
             </motion.button>
           ))}
         </div>
+
+        {/* Mobile swipe hint */}
+        <motion.p variants={fadeUp} className="mt-1 flex items-center gap-2 text-[12px] text-steel md:hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-5-5m5 5l-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          Swipe to see more
+        </motion.p>
       </motion.div>
 
       {/* Album overlay — location + description above the photo grid */}

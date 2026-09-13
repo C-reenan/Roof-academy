@@ -21,7 +21,7 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden"
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 md:pt-20"
     >
       {/* Atmosphere */}
       <div className="absolute inset-0 -z-10">
