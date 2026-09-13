@@ -2,6 +2,7 @@
 
 import { motion, useInView, animate } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { Rain } from "./Rain";
 import { cinematicEase, fadeUp, inView, stagger } from "@/lib/motion";
 
 const ic = "#5CC0F2";
@@ -85,6 +86,12 @@ export function WhyUs() {
         style={{ background: "linear-gradient(160deg, rgba(22,52,80,0.80) 0%, rgba(15,40,62,0.86) 100%)" }}
       />
 
+      {/* ── Square grid — same atmosphere as the hero ── */}
+      <div aria-hidden className="absolute inset-0 -z-10 grid-bg opacity-60" />
+
+      {/* ── Rain — carried through from the hero ── */}
+      <Rain count={50} intensity={0.7} className="-z-10" />
+
       {/* ── Sheltering roof — spans the top, drawing in like it covers the section ── */}
       <svg
         aria-hidden
@@ -116,55 +123,6 @@ export function WhyUs() {
           transition={{ duration: 1.8, ease: cinematicEase, delay: 0.25 }}
         />
       </svg>
-
-      {/* ── Cracks — thin fractures that draw in, low-key ── */}
-      <svg
-        aria-hidden
-        className="pointer-events-none absolute right-[6%] top-[30%] -z-10 hidden h-64 w-40 opacity-[0.14] md:block"
-        viewBox="0 0 120 240"
-        fill="none"
-      >
-        <motion.path
-          d="M60 0 L52 40 L66 70 L48 110 L60 150 L44 195 L58 240"
-          stroke={ic}
-          strokeWidth="1.2"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 2.2, ease: cinematicEase, delay: 0.4 }}
-        />
-        <motion.path
-          d="M52 40 L30 55 M66 70 L92 82 M48 110 L24 128 M60 150 L86 168"
-          stroke={ic}
-          strokeWidth="0.8"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 2, ease: cinematicEase, delay: 0.9 }}
-        />
-      </svg>
-
-      {/* ── Bricks building up along the base ── */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 flex flex-col items-center opacity-[0.10]">
-        {[0, 1, 2].map((row) => (
-          <div key={row} className="flex" style={{ transform: row % 2 ? "translateX(28px)" : "none" }}>
-            {Array.from({ length: 26 }).map((_, i) => (
-              <motion.span
-                key={i}
-                className="m-[2px] block h-4 w-14 rounded-[2px] border border-blue-light/40 bg-blue-light/[0.06] md:h-5 md:w-20"
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.5,
-                  ease: cinematicEase,
-                  delay: (2 - row) * 0.25 + i * 0.02,
-                }}
-              />
-            ))}
-          </div>
-        ))}
-      </div>
 
       <motion.div
         variants={stagger(0.08)}
